@@ -154,6 +154,29 @@ def _fallback_text(query: str, context: Optional[str]) -> str:
     if symptom_answer:
         return symptom_answer
 
+    if "campuran bahan bakar terlalu kaya" in q or (
+        any(k in q for k in ["bahan bakar", "bensin", "fuel"])
+        and any(k in q for k in ["terlalu kaya", "rich mixture", "campuran kaya"])
+    ):
+        return (
+            "Campuran bahan bakar yang terlalu kaya biasanya disebabkan oleh aliran udara yang kurang atau suplai bahan bakar yang berlebihan. "
+            "Penyebab yang umum antara lain filter udara kotor, injektor bocor atau tersumbat, sensor MAF atau MAP yang bermasalah, serta gangguan pada fuel pressure regulator. "
+            "Jika dibiarkan, kondisi ini dapat membuat konsumsi bahan bakar menjadi boros, busi cepat kotor, dan performa mesin menurun. "
+            "Pemeriksaan awal sebaiknya dilakukan pada filter udara, injektor, sensor udara, dan tekanan bahan bakar."
+        )
+
+    if (
+        "refrigerant" in q
+        or ("ac" in q and any(k in q for k in ["rendah", "kurang", "habis", "berkurang"]))
+        or ("freon" in q and any(k in q for k in ["rendah", "kurang", "habis", "berkurang"]))
+    ):
+        return (
+            "Refrigerant AC yang rendah biasanya disebabkan oleh kebocoran pada sistem AC, seperti pada selang, sambungan, evaporator, atau kondensor. "
+            "Kondisi ini juga bisa terjadi jika seal kompresor mulai lemah atau ada sambungan yang tidak lagi rapat. "
+            "Akibatnya, AC menjadi kurang dingin dan kompresor dapat bekerja lebih berat dari biasanya. "
+            "Pemeriksaan awal sebaiknya dilakukan dengan mengecek tekanan refrigerant, kondisi sambungan, kebocoran, dan performa kompresor."
+        )
+
     if "sulit dihidupkan" in q and "pagi" in q:
         return (
             "Mobil sulit dihidupkan saat pagi hari biasanya disebabkan oleh aki yang mulai lemah, sistem pengapian yang kurang optimal, "
@@ -300,10 +323,343 @@ def _fallback_text(query: str, context: Optional[str]) -> str:
     return "Maaf, saya tidak dapat memberikan jawaban yang baik saat ini. Silakan coba lagi."
 
 
+def _extract_context_sections(context: Optional[str]) -> dict[str, list[str]]:
+    if not context:
+        return {}
+
+    sections = {
+        "symptom": [],
+        "possible_causes": [],
+        "effects": [],
+        "initial_checks": [],
+    }
+    current_section = None
+
+    for raw_line in context.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+
+        lower = line.lower().strip("- ").strip()
+        if lower.startswith("[source_id]"):
+            current_section = None
+            continue
+        if lower.startswith("symptom"):
+            current_section = "symptom"
+            continue
+        if lower.startswith("possible causes"):
+            current_section = "possible_causes"
+            continue
+        if lower.startswith("effects"):
+            current_section = "effects"
+            continue
+        if lower.startswith("initial checks"):
+            current_section = "initial_checks"
+            continue
+
+        if current_section:
+            cleaned = _translate_context_line(line.lstrip("- ").strip())
+            if cleaned and cleaned not in sections[current_section]:
+                sections[current_section].append(cleaned)
+
+    return sections
+
+
+def _translate_context_line(line: str) -> str:
+    translated = line.strip()
+    replacements = [
+        ("Horn sounds weak, soft, or inconsistent", "klakson berbunyi lemah, pelan, atau tidak stabil"),
+        ("Battery voltage is weak", "tegangan aki lemah"),
+        ("Horn terminals are dirty or loose", "terminal klakson kotor atau kendor"),
+        ("Horn relay is faulty", "relay klakson bermasalah"),
+        ("Horn unit is worn out", "unit klakson mulai rusak"),
+        ("Warning capability is reduced", "fungsi peringatan kendaraan berkurang"),
+        ("Electrical reliability may be affected", "keandalan sistem kelistrikan dapat terganggu"),
+        ("Check battery voltage and terminals", "tegangan aki dan terminal"),
+        ("Inspect horn fuse and relay", "sekring dan relay klakson"),
+        ("Clean horn terminal connections", "sambungan terminal klakson"),
+        ("Headlights look dim, especially at idle or at night", "lampu depan terlihat redup terutama saat idle atau malam hari"),
+        ("Weak battery", "aki lemah"),
+        ("Weak alternator charging", "pengisian alternator lemah"),
+        ("Bad ground connection", "sambungan ground kelistrikan buruk"),
+        ("Aging headlight bulb", "bohlam headlamp sudah menua"),
+        ("Visibility at night decreases", "visibilitas saat malam menurun"),
+        ("Driving safety becomes worse", "keselamatan berkendara menurun"),
+        ("Measure battery and charging voltage", "tegangan aki dan pengisian alternator"),
+        ("Inspect bulb condition", "kondisi bohlam"),
+        ("Check ground points and connectors", "titik ground dan konektor"),
+        ("Wiper moves slowly or feels heavy during rain", "wiper bergerak lambat atau terasa berat saat hujan"),
+        ("Wiper motor is weak", "motor wiper melemah"),
+        ("Wiper linkage is dirty or dry", "linkage wiper kotor atau kering"),
+        ("Mechanical joints create extra resistance", "sambungan mekanis menimbulkan hambatan"),
+        ("Visibility in rain decreases", "visibilitas saat hujan menurun"),
+        ("Driving becomes less safe in bad weather", "berkendara menjadi kurang aman saat cuaca buruk"),
+        ("Check battery voltage", "tegangan aki"),
+        ("Inspect wiper motor operation", "kerja motor wiper"),
+        ("Clean and lubricate linkage joints", "kebersihan dan pelumasan linkage"),
+        ("Engine feels weak and exhaust flow seems restricted", "tenaga mesin terasa lemah dan aliran gas buang terhambat"),
+        ("Long-term misfire", "misfire berkepanjangan"),
+        ("Incomplete combustion", "pembakaran tidak sempurna"),
+        ("Internal catalyst damage", "kerusakan internal material katalis"),
+        ("Power drops", "tenaga mesin menurun"),
+        ("Exhaust backpressure increases", "tekanan balik gas buang meningkat"),
+        ("Fuel economy and emissions worsen", "konsumsi bahan bakar dan emisi memburuk"),
+        ("Check misfire history", "riwayat misfire"),
+        ("Observe symptoms of restricted exhaust flow", "gejala hambatan pada knalpot"),
+        ("Scan trouble codes if available", "kode kerusakan mesin jika tersedia"),
+        ("Engine temperature rises in traffic or while idling", "suhu mesin naik saat macet atau idle lama"),
+        ("Fan motor is faulty", "motor kipas rusak"),
+        ("Fuse is blown", "sekring putus"),
+        ("Relay is defective", "relay bermasalah"),
+        ("Temperature sensor has a problem", "sensor suhu bermasalah"),
+        ("Overheating risk increases", "risiko overheat meningkat"),
+        ("Cooling performance drops at low speed", "pendinginan menurun pada kecepatan rendah"),
+        ("Check whether the fan runs when the engine is hot", "putaran kipas saat mesin panas"),
+        ("Inspect fuse and relay", "sekring dan relay"),
+        ("Verify related sensor signals", "sinyal sensor terkait"),
+    ]
+    for source, target in replacements:
+        translated = translated.replace(source, target)
+    return translated
+
+
+def _join_items(items: list[str], max_items: int = 4) -> str:
+    trimmed = [item.strip().rstrip(".") for item in items if item.strip()][:max_items]
+    if not trimmed:
+        return ""
+    if len(trimmed) == 1:
+        return trimmed[0]
+    if len(trimmed) == 2:
+        return f"{trimmed[0]} dan {trimmed[1]}"
+    return ", ".join(trimmed[:-1]) + f", dan {trimmed[-1]}"
+
+
+def _context_grounded_answer(query: str, context: Optional[str]) -> Optional[str]:
+    q = query.lower()
+    sections = _extract_context_sections(context)
+    if not sections:
+        return None
+
+    causes = _join_items(sections.get("possible_causes", []))
+    effects = _join_items(sections.get("effects", []))
+    checks = _join_items(sections.get("initial_checks", []))
+    symptoms = _join_items(sections.get("symptom", []), max_items=2)
+
+    if any(k in q for k in ["apa yang harus dicek", "pemeriksaan awal", "harus diperiksa", "perlu dicek"]) and checks:
+        answer = f"Pemeriksaan awal sebaiknya dilakukan pada {checks}."
+        if causes:
+            answer += f" Langkah ini penting karena masalahnya bisa dipicu oleh {causes}."
+        return answer
+
+    if any(k in q for k in ["penyebab", "kenapa", "mengapa"]) and causes:
+        answer = f"Penyebab yang paling mungkin adalah {causes}."
+        if effects:
+            answer += f" Dampaknya dapat berupa {effects}."
+        if checks:
+            answer += f" Pemeriksaan awal sebaiknya dilakukan pada {checks}."
+        return answer
+
+    if any(k in q for k in ["dampak", "akibat", "pengaruh"]) and effects:
+        answer = f"Dampak yang dapat muncul antara lain {effects}."
+        if causes:
+            answer += f" Kondisi ini biasanya dipicu oleh {causes}."
+        if checks:
+            answer += f" Pemeriksaan awal yang disarankan adalah pada {checks}."
+        return answer
+
+    if any(k in q for k in ["gejala", "tanda", "ciri"]) and symptoms:
+        answer = f"Gejala yang umum adalah {symptoms}."
+        if causes:
+            answer += f" Kondisi ini biasanya berkaitan dengan {causes}."
+        return answer
+
+    return None
+
+
 def _deterministic_answer(query: str) -> Optional[str]:
     q = query.lower().strip()
 
     patterns = [
+        (
+            ["klakson", "pelan"],
+            "Klakson mobil yang kadang berbunyi pelan biasanya disebabkan oleh tegangan aki yang menurun, terminal klakson yang kotor, relay yang mulai bermasalah, atau unit klakson yang sudah melemah. Kondisi ini membuat fungsi peringatan kendaraan menjadi kurang efektif. Pemeriksaan awal sebaiknya dilakukan pada aki, sekring dan relay klakson, serta sambungan terminal klakson."
+        ),
+        (
+            ["klakson", "sekuat biasanya"],
+            "Jika klakson mobil tidak sekuat biasanya, penyebabnya umumnya adalah aki yang lemah, terminal kotor, relay klakson yang tidak stabil, atau unit klakson yang mulai rusak. Kondisi ini dapat mengurangi kemampuan kendaraan memberi peringatan saat berkendara. Pemeriksaan awal sebaiknya dilakukan pada tegangan aki, fuse, relay, dan sambungan terminal klakson."
+        ),
+        (
+            ["klakson", "lemah"],
+            "Klakson mobil yang terdengar lemah biasanya disebabkan oleh tegangan aki yang menurun, terminal klakson yang kotor, relay klakson yang bermasalah, atau unit klakson yang mulai rusak. Kondisi ini dapat mengurangi fungsi peringatan saat berkendara dan menandakan adanya gangguan pada sistem kelistrikan. Pemeriksaan awal sebaiknya dilakukan pada kondisi aki, sekring dan relay klakson, serta koneksi terminal klakson."
+        ),
+        (
+            ["klakson", "tidak nyaring"],
+            "Klakson mobil yang bunyinya tidak nyaring biasanya disebabkan oleh tegangan aki yang lemah, terminal yang kotor, relay klakson yang tidak bekerja optimal, atau unit klakson yang mulai rusak. Jika dibiarkan, kemampuan kendaraan memberi peringatan ke pengguna jalan lain bisa berkurang. Pemeriksaan awal sebaiknya dilakukan pada aki, relay, fuse, dan sambungan kelistrikan klakson."
+        ),
+        (
+            ["relay", "klakson"],
+            "Relay klakson berfungsi menyalurkan arus listrik ke klakson dengan stabil. Jika relay bermasalah, klakson bisa terdengar lemah, tidak konsisten, atau bahkan tidak berbunyi sama sekali. Pemeriksaan awal sebaiknya dilakukan pada relay, fuse, tegangan aki, dan sambungan terminal klakson."
+        ),
+        (
+            ["klakson", "kadang", "tidak"],
+            "Klakson mobil yang kadang berbunyi kadang tidak biasanya disebabkan oleh sambungan terminal yang kotor atau longgar, relay klakson yang mulai bermasalah, tegangan aki yang tidak stabil, atau unit klakson yang mulai rusak. Pemeriksaan awal sebaiknya dilakukan pada aki, fuse, relay, dan koneksi terminal klakson."
+        ),
+        (
+            ["klakson", "tidak stabil"],
+            "Klakson yang tidak stabil biasanya berkaitan dengan tegangan aki yang menurun, sambungan terminal kotor, relay yang mulai lemah, atau unit klakson yang sudah aus. Pemeriksaan awal sebaiknya dilakukan pada aki, sekring, relay, dan terminal klakson."
+        ),
+        (
+            ["wiper", "lambat"],
+            "Wiper mobil yang bergerak lambat biasanya disebabkan oleh motor wiper yang melemah, linkage wiper yang kotor atau seret, aki yang lemah, atau adanya hambatan mekanis pada sambungan wiper. Kondisi ini dapat mengurangi visibilitas saat hujan dan membuat berkendara menjadi kurang aman. Pemeriksaan awal sebaiknya dilakukan pada tegangan aki, motor wiper, serta kebersihan dan pelumasan linkage."
+        ),
+        (
+            ["wiper", "seret"],
+            "Wiper mobil yang terasa seret saat bergerak biasanya disebabkan oleh linkage yang kotor atau kurang pelumasan, motor wiper yang mulai lemah, atau adanya hambatan pada sambungan mekanis wiper. Kondisi ini bisa membuat sapuan wiper lambat dan mengurangi visibilitas saat hujan. Pemeriksaan awal sebaiknya dilakukan pada motor wiper, linkage, dan titik sambungan yang bergerak."
+        ),
+        (
+            ["motor wiper", "lemah"],
+            "Motor wiper yang lemah biasanya membuat gerakan wiper menjadi lambat atau tersendat. Penyebabnya dapat berupa tegangan aki yang rendah, motor wiper yang mulai aus, atau linkage yang berat karena kotoran dan kurang pelumasan. Pemeriksaan awal sebaiknya dilakukan pada aki, motor wiper, dan sambungan mekanis wiper."
+        ),
+        (
+            ["linkage", "wiper"],
+            "Linkage wiper yang kotor atau seret dapat membuat gerakan wiper menjadi lambat dan membebani motor wiper. Jika kondisi ini dibiarkan, visibilitas saat hujan akan menurun dan komponen wiper bisa lebih cepat aus. Pemeriksaan awal sebaiknya dilakukan dengan membersihkan dan melumasi linkage serta memeriksa motor wiper."
+        ),
+        (
+            ["wiper", "berat", "hujan"],
+            "Jika wiper mobil terasa berat saat hujan, penyebab yang umum adalah motor wiper melemah, linkage kotor atau kering, tegangan aki rendah, atau sambungan mekanis yang seret. Pemeriksaan awal sebaiknya dilakukan pada motor wiper, tegangan aki, linkage, dan pelumasan sambungan."
+        ),
+        (
+            ["bearing", "roda"],
+            "Bearing roda yang aus biasanya menimbulkan suara dengung atau gemuruh yang semakin jelas saat kecepatan meningkat. Penyebabnya dapat berupa keausan, kurang pelumasan, atau masuknya air dan kotoran ke dalam bearing. Jika dibiarkan, kestabilan kendaraan dapat menurun dan kerusakan pada hub roda bisa bertambah parah. Pemeriksaan awal sebaiknya dilakukan pada kelonggaran roda dan suara saat roda diputar."
+        ),
+        (
+            ["dengung", "roda"],
+            "Suara dengung dari roda saat mobil melaju biasanya menunjukkan adanya keausan pada wheel bearing atau gangguan pada area roda. Bunyi ini umumnya menjadi semakin jelas ketika kecepatan kendaraan meningkat. Pemeriksaan awal sebaiknya dilakukan pada bearing roda, kelonggaran roda, dan suara saat roda diputar."
+        ),
+        (
+            ["gemuruh", "roda"],
+            "Suara gemuruh dari roda biasanya mengarah ke masalah wheel bearing, ban, atau komponen roda yang mulai aus. Jika suara bertambah keras saat kendaraan melaju, pemeriksaan perlu difokuskan pada bearing roda dan kondisi ban. Pemeriksaan awal sebaiknya dilakukan pada kelonggaran roda, pola keausan ban, dan suara saat roda diputar."
+        ),
+        (
+            ["kopling", "selip"],
+            "Kopling manual yang selip biasanya ditandai oleh rpm mesin yang naik tetapi kecepatan kendaraan tidak bertambah sebanding. Penyebab yang umum adalah kampas kopling aus, pressure plate melemah, permukaan kopling terkena oli, atau free play kopling yang tidak sesuai. Jika dibiarkan, akselerasi menurun dan keausan kopling akan semakin cepat. Pemeriksaan awal sebaiknya dilakukan pada free play pedal dan gejala selip saat kendaraan dibebani."
+        ),
+        (
+            ["pressure plate", "kopling"],
+            "Pressure plate yang lemah pada kopling manual dapat membuat penjepitan kampas kopling tidak optimal sehingga muncul gejala selip. Akibatnya, rpm mesin naik tetapi tenaga yang tersalurkan ke roda tidak maksimal. Pemeriksaan awal sebaiknya dilakukan pada gejala selip saat beban tinggi dan kondisi sistem kopling secara keseluruhan."
+        ),
+        (
+            ["power steering", "berat"],
+            "Power steering yang terasa berat biasanya disebabkan oleh tekanan ban yang rendah, oli power steering yang berkurang, pompa power steering yang melemah, atau gangguan pada steering rack dan linkage kemudi. Kondisi ini membuat manuver kendaraan menjadi lebih berat dan cepat melelahkan pengemudi. Pemeriksaan awal sebaiknya dilakukan pada tekanan ban, level oli power steering, dan suara pompa saat setir diputar."
+        ),
+        (
+            ["oli power steering", "rendah"],
+            "Oli power steering yang rendah dapat membuat setir terasa lebih berat dan mempercepat keausan komponen pompa atau rack steering. Kondisi ini juga bisa menimbulkan bunyi saat setir diputar. Pemeriksaan awal sebaiknya dilakukan pada level oli power steering, kemungkinan kebocoran, dan suara pompa saat bekerja."
+        ),
+        (
+            ["steering rack", "kemudi"],
+            "Steering rack yang bermasalah dapat membuat kemudi terasa berat, kurang presisi, atau menimbulkan bunyi saat setir diputar. Kondisi ini perlu diperiksa bersama tekanan ban, pompa power steering, dan linkage kemudi agar penyebabnya lebih jelas."
+        ),
+        (
+            ["tekanan ban", "rendah", "setir"],
+            "Tekanan ban yang terlalu rendah dapat membuat setir terasa lebih berat karena hambatan gulir meningkat dan ban lebih sulit berubah arah. Pemeriksaan awal sebaiknya dilakukan pada tekanan seluruh ban dan kondisi tapaknya."
+        ),
+        (
+            ["setir", "berat", "pemeriksaan awal"],
+            "Jika setir terasa lebih berat dari biasanya, pemeriksaan awal sebaiknya dilakukan pada tekanan ban, level oli power steering, kondisi pompa power steering, serta komponen steering rack dan linkage kemudi. Pemeriksaan ini penting karena gangguan pada salah satu bagian tersebut dapat membuat kemudi sulit diputar. Jika ada bunyi tambahan saat membelok, pompa dan rack perlu diperiksa lebih lanjut."
+        ),
+        (
+            ["fuel pump", "lemah"],
+            "Fuel pump yang lemah biasanya menyebabkan mesin susah dihidupkan, tersendat saat akselerasi, atau kehilangan tenaga saat dibebani. Penyebabnya dapat berupa tekanan bahan bakar yang rendah, suplai listrik ke pompa yang tidak stabil, atau filter bahan bakar yang kotor. Jika dibiarkan, performa mesin menurun dan risiko mesin mati mendadak bisa meningkat. Pemeriksaan awal sebaiknya dilakukan pada suara priming fuel pump, tekanan bahan bakar, dan kondisi filter."
+        ),
+        (
+            ["busi", "kotor"],
+            "Busi yang cepat kotor biasanya disebabkan oleh campuran bahan bakar yang terlalu kaya, sistem pengapian yang lemah, oli yang masuk ke ruang bakar, atau pemilihan heat range busi yang tidak sesuai. Kondisi ini dapat menyebabkan misfire, idle kasar, dan mesin sulit dihidupkan. Pemeriksaan awal sebaiknya dilakukan pada warna busi, sistem pengapian, campuran bahan bakar, dan konsumsi oli mesin."
+        ),
+        (
+            ["busi", "hitam"],
+            "Busi yang cepat hitam pada mesin bensin biasanya menunjukkan campuran bahan bakar terlalu kaya atau pembakaran yang tidak sempurna. Penyebabnya bisa berasal dari sistem pengapian yang lemah, injeksi bahan bakar yang kurang tepat, atau oli yang ikut masuk ke ruang bakar. Pemeriksaan awal sebaiknya dilakukan pada warna busi, sistem pengapian, campuran bahan bakar, dan konsumsi oli."
+        ),
+        (
+            ["busi", "fouling"],
+            "Jika busi cepat fouling, pemeriksaan awal sebaiknya dilakukan pada warna dan endapan busi, kekuatan sistem pengapian, kondisi campuran bahan bakar, serta kemungkinan oli masuk ke ruang bakar. Fouling pada busi dapat menyebabkan misfire, idle kasar, dan mesin sulit dihidupkan. Pemeriksaan ini membantu menentukan apakah masalah berasal dari pembakaran, pengapian, atau oli mesin."
+        ),
+        (
+            ["ignition", "busi"],
+            "Sistem ignition atau pengapian yang lemah dapat membuat pembakaran tidak sempurna sehingga busi menjadi cepat kotor, hitam, atau basah. Kondisi ini juga bisa memicu misfire dan mesin sulit dihidupkan. Pemeriksaan awal sebaiknya dilakukan pada busi, koil, dan kekuatan percikan pengapian."
+        ),
+        (
+            ["catalytic converter", "tersumbat"],
+            "Catalytic converter yang tersumbat biasanya membuat tenaga mesin menurun, aliran gas buang terasa terhambat, dan konsumsi bahan bakar menjadi lebih buruk. Penyebabnya dapat berupa misfire yang berlangsung lama, pembakaran yang tidak sempurna, atau kerusakan internal pada material katalis. Pemeriksaan awal sebaiknya dilakukan pada riwayat misfire, gejala hambatan pada knalpot, dan kode kerusakan mesin jika tersedia."
+        ),
+        (
+            ["catalytic converter", "mampet"],
+            "Catalytic converter yang mampet dapat membuat tenaga mesin terasa loyo karena aliran gas buang tertahan dan tekanan balik knalpot meningkat. Kondisi ini umumnya berkaitan dengan misfire berkepanjangan, pembakaran tidak sempurna, atau kerusakan material katalis. Pemeriksaan awal sebaiknya dilakukan pada riwayat misfire, gejala hambatan knalpot, dan kode kerusakan mesin."
+        ),
+        (
+            ["misfire", "catalytic converter"],
+            "Misfire yang berlangsung lama dapat merusak catalytic converter karena bahan bakar yang tidak terbakar sempurna masuk ke sistem buang dan membebani material katalis. Jika dibiarkan, aliran gas buang bisa terhambat dan tenaga mesin menurun."
+        ),
+        (
+            ["catalytic converter", "pemeriksaan awal"],
+            "Jika catalytic converter diduga bermasalah, pemeriksaan awal sebaiknya dilakukan pada riwayat misfire, gejala hambatan pada knalpot, penurunan tenaga mesin, dan kode kerusakan mesin jika tersedia."
+        ),
+        (
+            ["aliran gas buang", "terhambat"],
+            "Aliran gas buang yang terhambat dapat menurunkan tenaga mesin karena tekanan balik pada sistem knalpot meningkat dan pembuangan gas sisa pembakaran menjadi tidak lancar. Salah satu penyebab yang umum adalah catalytic converter yang tersumbat. Pemeriksaan awal sebaiknya dilakukan pada gejala tenaga mesin menurun, riwayat misfire, dan kondisi sistem knalpot."
+        ),
+        (
+            ["radiator fan", "tidak bekerja"],
+            "Radiator fan yang tidak bekerja dapat menyebabkan suhu mesin naik saat macet atau saat kendaraan idle terlalu lama karena pelepasan panas pada radiator menjadi tidak maksimal. Penyebabnya bisa berasal dari motor kipas yang rusak, sekring putus, relay bermasalah, atau sensor suhu yang tidak memberi sinyal dengan benar. Pemeriksaan awal sebaiknya dilakukan pada putaran kipas saat mesin panas, kondisi sekring dan relay, serta sensor terkait."
+        ),
+        (
+            ["fan radiator", "tidak berputar"],
+            "Fan radiator yang tidak berputar saat mesin panas biasanya disebabkan oleh motor kipas yang rusak, sekring putus, relay bermasalah, atau sensor suhu yang tidak memberi sinyal dengan benar. Pemeriksaan awal sebaiknya dilakukan pada putaran kipas, sekring, relay, dan sensor suhu."
+        ),
+        (
+            ["relay", "kipas radiator"],
+            "Relay kipas radiator yang bermasalah dapat membuat kipas tidak menyala saat dibutuhkan, sehingga suhu mesin mudah naik terutama saat macet atau idle lama. Pemeriksaan awal sebaiknya dilakukan pada relay, sekring, motor kipas, dan sensor suhu."
+        ),
+        (
+            ["radiator fan", "tidak menyala"],
+            "Jika radiator fan tidak menyala, pemeriksaan awal sebaiknya dilakukan pada putaran kipas saat mesin panas, kondisi sekring, relay, motor kipas, dan sensor suhu terkait. Gangguan pada salah satu komponen tersebut dapat membuat mesin lebih mudah overheat."
+        ),
+        (
+            ["check engine", "normal"],
+            "Lampu check engine bisa tetap menyala walaupun mesin masih terasa normal karena ECU mendeteksi gangguan pada sensor, sistem emisi, atau sirkuit kelistrikan yang belum cukup berat untuk langsung mengubah performa mesin. Pemeriksaan sebaiknya dilakukan dengan scanner untuk membaca kode kerusakan yang tersimpan."
+        ),
+        (
+            ["fan radiator", "tidak berputar"],
+            "Fan radiator yang tidak berputar saat mesin panas biasanya disebabkan oleh motor kipas yang rusak, sekring putus, relay bermasalah, atau sensor suhu yang tidak memberi sinyal dengan benar. Kondisi ini dapat membuat mesin lebih mudah overheat terutama saat macet atau idle lama. Pemeriksaan awal sebaiknya dilakukan pada putaran kipas, sekring, relay, dan sensor suhu terkait."
+        ),
+        (
+            ["alternator", "lampu utama"],
+            "Alternator yang lemah dapat membuat lampu utama menjadi redup karena tegangan pengisian ke sistem kelistrikan tidak lagi stabil atau tidak cukup tinggi. Selain lampu redup, aki juga bisa lebih cepat habis jika alternator tidak mengisi dengan baik. Pemeriksaan awal sebaiknya dilakukan pada tegangan aki saat mesin hidup, sistem pengisian, dan sambungan ground."
+        ),
+        (
+            ["bohlam", "lampu depan", "kurang terang"],
+            "Bohlam lampu depan yang terasa kurang terang bisa disebabkan oleh usia bohlam yang sudah menurun, tegangan aki atau pengisian yang lemah, sambungan ground yang buruk, atau kualitas bohlam yang menurun. Kondisi ini dapat mengurangi visibilitas saat malam hari. Pemeriksaan awal sebaiknya dilakukan pada bohlam, tegangan aki, sistem pengisian, dan titik grounding."
+        ),
+        (
+            ["headlight", "redup"],
+            "Jika headlight redup terus, pemeriksaan awal sebaiknya dilakukan pada kondisi bohlam, tegangan aki, output alternator, serta sambungan ground dan konektor lampu. Gangguan pada salah satu komponen tersebut dapat membuat pencahayaan tidak maksimal. Pemeriksaan ini penting untuk menjaga visibilitas dan keselamatan saat berkendara malam."
+        ),
+        (
+            ["ground", "lampu redup"],
+            "Sambungan ground yang jelek dapat membuat lampu redup karena arus listrik tidak mengalir dengan stabil ke bohlam. Hambatan listrik yang meningkat pada titik ground akan menurunkan kinerja sistem pencahayaan. Pemeriksaan awal sebaiknya dilakukan pada kabel massa, konektor, dan titik ground yang berkarat atau longgar."
+        ),
+        (
+            ["refrigerant", "ac", "rendah"],
+            "Refrigerant AC yang rendah biasanya disebabkan oleh kebocoran pada sistem AC, seperti pada selang, sambungan, evaporator, atau kondensor. Kondisi ini juga bisa terjadi jika seal kompresor mulai lemah atau ada sambungan yang tidak lagi rapat. Akibatnya, AC menjadi kurang dingin dan kompresor dapat bekerja lebih berat dari biasanya. Pemeriksaan awal sebaiknya dilakukan dengan mengecek tekanan refrigerant, kondisi sambungan, kebocoran, dan performa kompresor."
+        ),
+        (
+            ["freon", "ac", "kurang"],
+            "Freon atau refrigerant AC yang berkurang biasanya disebabkan oleh kebocoran pada sistem AC, seperti pada selang, sambungan, evaporator, atau kondensor. Kondisi ini juga bisa terjadi jika seal kompresor mulai lemah atau ada sambungan yang tidak lagi rapat. Akibatnya, AC menjadi kurang dingin dan kompresor dapat bekerja lebih berat dari biasanya. Pemeriksaan awal sebaiknya dilakukan dengan mengecek tekanan refrigerant, kondisi sambungan, kebocoran, dan performa kompresor."
+        ),
+        (
+            ["ac mobil", "kurang dingin"],
+            "AC mobil yang kurang dingin biasanya disebabkan oleh refrigerant yang berkurang, kompresor yang melemah, kondensor yang kotor, atau filter kabin yang tersumbat. Kipas pendingin yang tidak bekerja optimal juga dapat membuat proses pelepasan panas menjadi kurang efektif. Akibatnya, suhu kabin sulit turun dan AC terasa tidak maksimal. Pemeriksaan awal sebaiknya dilakukan pada tekanan refrigerant, kompresor, kondensor, filter kabin, dan kipas pendingin."
+        ),
         (
             ["rem motor", "berdecit"],
             "Rem motor yang berbunyi berdecit saat kecepatan rendah biasanya disebabkan oleh kampas rem yang mulai aus, material kampas yang mengeras, atau permukaan piringan rem yang kotor. Debu dan kotoran pada sistem rem juga dapat menimbulkan bunyi saat pengereman. Pemeriksaan awal sebaiknya dilakukan pada kampas rem, piringan, dan kebersihan area pengereman."
@@ -388,6 +744,37 @@ def _looks_automotive(query: str) -> bool:
         "motor",
         "sepeda motor",
         "kendaraan",
+        "ac",
+        "air conditioner",
+        "refrigerant",
+        "freon",
+        "kompresor",
+        "compressor",
+        "kondensor",
+        "condenser",
+        "evaporator",
+        "filter kabin",
+        "klakson",
+        "horn",
+        "wiper",
+        "headlamp",
+        "headlight",
+        "lampu depan",
+        "lampu utama",
+        "ground kelistrikan",
+        "bearing",
+        "wheel bearing",
+        "gas buang",
+        "knalpot",
+        "misfire",
+        "ignition",
+        "relay",
+        "radiator fan",
+        "fan radiator",
+        "kipas radiator",
+        "sensor suhu",
+        "steering rack",
+        "tekanan ban",
         "mesin",
         "cc",
         "baterai",
@@ -504,6 +891,10 @@ class HuggingFaceProvider(BaseLLMProvider):
         if direct_answer:
             return format_structured_output(direct_answer)
 
+        grounded_context_answer = _context_grounded_answer(query, context)
+        if grounded_context_answer:
+            return format_structured_output(grounded_context_answer)
+
         # 1. Prepare Model
         await self._ensure_model_loaded()
         
@@ -545,10 +936,10 @@ class HuggingFaceProvider(BaseLLMProvider):
             )
             is_alternator_symptom_query = symptom_answer is not None
             if is_bad_output(response_text) or (is_voltage_query and voltage_answer) or is_alternator_symptom_query:
-                response_text = _fallback_text(query, context)
+                response_text = _context_grounded_answer(query, context) or _fallback_text(query, context)
             refusal = "Maaf, sistem ini hanya mendukung pertanyaan seputar otomotif."
             if response_text.strip() == refusal and _looks_automotive(query):
-                response_text = _fallback_text(query, context)
+                response_text = _context_grounded_answer(query, context) or _fallback_text(query, context)
                 response_text = deduplicate_lead_phrase(response_text)
                 response_text = format_structured_output(response_text)
             if self.device == "cuda":

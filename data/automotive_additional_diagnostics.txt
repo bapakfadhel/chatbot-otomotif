@@ -1,0 +1,242 @@
+Automotive Additional Diagnostics Knowledge Base
+
+1. Weak Car Horn
+Symptom:
+The horn sounds weak, inconsistent, or does not sound as loud as usual.
+Possible Causes:
+- Weak battery voltage.
+- Dirty horn terminals.
+- Faulty horn relay.
+- Damaged horn unit.
+Effects:
+- Reduced warning capability.
+- Electrical reliability may be affected.
+Initial Checks:
+- Check battery condition.
+- Inspect horn fuse and relay.
+- Clean horn terminal connections.
+
+2. Headlights Become Dim
+Symptom:
+Headlights look dimmer than usual, especially at night or when idling.
+Possible Causes:
+- Weak battery.
+- Alternator charging is weak.
+- Poor grounding connection.
+- Aging headlight bulbs.
+Effects:
+- Reduced visibility at night.
+- Safer driving becomes more difficult.
+Initial Checks:
+- Measure battery and charging voltage.
+- Inspect bulb condition.
+- Check grounding points and connectors.
+
+3. Windshield Wiper Moves Slowly
+Symptom:
+The wiper moves slower than normal or struggles during rain.
+Possible Causes:
+- Weak wiper motor.
+- Dirty wiper linkage.
+- Weak battery.
+- Mechanical resistance from worn joints.
+Effects:
+- Reduced visibility in rain.
+- Unsafe driving in bad weather.
+Initial Checks:
+- Check battery voltage.
+- Inspect wiper motor operation.
+- Clean and lubricate linkage joints.
+
+4. Wheel Bearing Noise
+Symptom:
+A humming or growling sound appears from the wheel area, usually increasing with speed.
+Possible Causes:
+- Worn wheel bearing.
+- Lack of lubrication.
+- Water or dirt contamination.
+Effects:
+- Increased rolling noise.
+- Driving stability may decrease.
+- Wheel hub damage can worsen if ignored.
+Initial Checks:
+- Listen for noise changes with vehicle speed.
+- Inspect wheel play.
+- Check for roughness while rotating the wheel.
+
+5. Manual Clutch Slips
+Symptom:
+Engine rpm rises but vehicle speed does not increase proportionally.
+Possible Causes:
+- Worn clutch disc.
+- Weak clutch pressure plate.
+- Oil contamination on clutch surface.
+- Incorrect clutch free play.
+Effects:
+- Loss of acceleration.
+- Clutch wear increases quickly.
+Initial Checks:
+- Check clutch pedal free play.
+- Inspect for signs of slipping under load.
+- Examine clutch system if problem persists.
+
+6. Steering Feels Heavy
+Symptom:
+The steering wheel feels heavier than normal when turning.
+Possible Causes:
+- Low tire pressure.
+- Power steering fluid is low.
+- Power steering pump is weak.
+- Steering rack or linkage issue.
+Effects:
+- Driver fatigue increases.
+- Maneuvering becomes harder.
+Initial Checks:
+- Check tire pressure.
+- Inspect power steering fluid level.
+- Listen for pump noise while steering.
+
+7. Fuel Pump Weakness
+Symptom:
+Engine hesitates, struggles to accelerate, or is hard to start.
+Possible Causes:
+- Weak fuel pump.
+- Dirty fuel filter.
+- Low fuel pressure.
+- Electrical supply to pump is unstable.
+Effects:
+- Poor acceleration.
+- Hard starting.
+- Engine may stall under load.
+Initial Checks:
+- Listen for fuel pump priming sound.
+- Check fuel pressure.
+- Inspect fuel filter condition.
+
+8. Spark Plug Fouling
+Symptom:
+Spark plugs become black, dirty, or wet more quickly than normal.
+Possible Causes:
+- Rich air-fuel mixture.
+- Weak ignition.
+- Oil entering combustion chamber.
+- Incorrect spark plug heat range.
+Effects:
+- Misfire.
+- Rough idle.
+- Hard starting.
+Initial Checks:
+- Inspect plug color and deposits.
+- Check ignition system.
+- Inspect mixture condition and oil consumption.
+
+9. Catalytic Converter Clogged
+Symptom:
+Engine feels weak, exhaust flow seems restricted, and fuel consumption may worsen.
+Possible Causes:
+- Long-term misfire.
+- Incomplete combustion.
+- Internal catalyst damage.
+Effects:
+- Power loss.
+- Higher exhaust backpressure.
+- Emissions increase.
+Initial Checks:
+- Check for misfire history.
+- Inspect exhaust flow symptoms.
+- Scan engine trouble codes if available.
+
+10. Tire Pressure Too Low
+Symptom:
+Vehicle feels heavy, fuel consumption increases, and steering response becomes less precise.
+Possible Causes:
+- Natural pressure loss over time.
+- Small puncture or valve leak.
+- Poor maintenance routine.
+Effects:
+- Tire wear becomes uneven.
+- Fuel economy worsens.
+- Handling stability decreases.
+Initial Checks:
+- Measure all tire pressures.
+- Inspect for leaks or punctures.
+- Inflate to recommended pressure.
+
+11. Radiator Fan Not Working
+Symptom:
+Engine temperature rises in traffic or when idling for too long.
+Possible Causes:
+- Faulty radiator fan motor.
+- Blown fuse.
+- Defective relay.
+- Temperature sensor issue.
+Effects:
+- Overheating risk increases.
+- Cooling performance drops at low speed.
+Initial Checks:
+- Check fan operation when engine is hot.
+- Inspect fuse and relay.
+- Verify related sensor signals.
+
+12. Power Window Not Working
+Symptom:
+One or more windows do not move when the switch is pressed.
+Possible Causes:
+- Faulty window switch.
+- Weak window motor.
+- Blown fuse.
+- Damaged wiring.
+Effects:
+- Reduced comfort and convenience.
+- Window may get stuck open or closed.
+Initial Checks:
+- Check window switch function.
+- Inspect fuse.
+- Listen for motor sound during operation.
+
+13. Check Engine Light Stays On
+Symptom:
+The check engine light remains on while the engine still runs.
+Possible Causes:
+- Sensor malfunction.
+- Emission system problem.
+- Ignition or fuel system issue.
+- Loose connector.
+Effects:
+- Underlying issue may worsen if ignored.
+- Fuel economy and emissions may be affected.
+Initial Checks:
+- Scan trouble codes.
+- Inspect obvious loose connectors.
+- Observe any change in engine performance.
+
+14. Engine Mount Worn
+Symptom:
+Excess vibration is felt in the cabin, especially at idle or when shifting.
+Possible Causes:
+- Rubber engine mount has hardened or cracked.
+- Engine mount bracket loosened.
+Effects:
+- Cabin vibration increases.
+- Engine movement becomes excessive.
+Initial Checks:
+- Observe engine movement while shifting.
+- Inspect mount condition visually.
+- Check for abnormal vibration at idle.
+
+15. Exhaust Leak
+Symptom:
+Exhaust becomes noisier, smell enters cabin, or hissing sound appears under the vehicle.
+Possible Causes:
+- Rusted exhaust pipe.
+- Loose flange connection.
+- Damaged gasket.
+- Cracked muffler section.
+Effects:
+- Cabin comfort decreases.
+- Exhaust noise increases.
+- Emissions may leak before the tailpipe.
+Initial Checks:
+- Inspect exhaust joints and pipe condition.
+- Listen for hissing around connections.
+- Check for visible soot marks near leaks.

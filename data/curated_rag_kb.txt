@@ -1,0 +1,316 @@
+=== TOPIC: WEAK_HORN
+Title: Weak Car Horn
+Vehicle: car
+Symptom:
+- Horn sounds weak, soft, or inconsistent.
+Possible Causes:
+- Battery voltage is weak.
+- Horn terminals are dirty or loose.
+- Horn relay is faulty.
+- Horn unit is worn out.
+Effects:
+- Warning capability is reduced.
+- Electrical reliability may be affected.
+Initial Checks:
+- Check battery voltage and terminals.
+- Inspect horn fuse and relay.
+- Clean horn terminal connections.
+
+=== TOPIC: DIM_HEADLIGHTS
+Title: Dim Headlights
+Vehicle: car
+Symptom:
+- Headlights look dim, especially at idle or at night.
+Possible Causes:
+- Weak battery.
+- Weak alternator charging.
+- Bad ground connection.
+- Aging headlight bulb.
+Effects:
+- Visibility at night decreases.
+- Driving safety becomes worse.
+Initial Checks:
+- Measure battery and charging voltage.
+- Inspect bulb condition.
+- Check ground points and connectors.
+
+=== TOPIC: SLOW_WIPER
+Title: Slow Windshield Wiper
+Vehicle: car
+Symptom:
+- Wiper moves slowly or feels heavy during rain.
+Possible Causes:
+- Wiper motor is weak.
+- Wiper linkage is dirty or dry.
+- Battery voltage is weak.
+- Mechanical joints create extra resistance.
+Effects:
+- Visibility in rain decreases.
+- Driving becomes less safe in bad weather.
+Initial Checks:
+- Check battery voltage.
+- Inspect wiper motor operation.
+- Clean and lubricate linkage joints.
+
+=== TOPIC: WHEEL_BEARING_NOISE
+Title: Wheel Bearing Noise
+Vehicle: car
+Symptom:
+- Humming, growling, or rumbling noise comes from the wheel area and becomes clearer as speed rises.
+Possible Causes:
+- Wheel bearing is worn.
+- Lubrication is insufficient.
+- Water or dirt has contaminated the bearing.
+Effects:
+- Rolling noise increases.
+- Stability can decrease.
+- Hub damage can get worse if ignored.
+Initial Checks:
+- Listen for noise changes with vehicle speed.
+- Inspect wheel play.
+- Rotate the wheel and feel for roughness.
+
+=== TOPIC: CLUTCH_SLIP
+Title: Manual Clutch Slip
+Vehicle: car
+Symptom:
+- Engine rpm rises but vehicle speed does not increase proportionally.
+Possible Causes:
+- Clutch disc is worn.
+- Pressure plate is weak.
+- Clutch surface is contaminated by oil.
+- Clutch free play is incorrect.
+Effects:
+- Acceleration decreases.
+- Clutch wear becomes worse quickly.
+Initial Checks:
+- Check clutch pedal free play.
+- Test for slipping under load or on an incline.
+- Inspect clutch system if symptoms persist.
+
+=== TOPIC: HEAVY_STEERING
+Title: Heavy Steering
+Vehicle: car
+Symptom:
+- Steering wheel feels heavier than normal when turning.
+Possible Causes:
+- Tire pressure is low.
+- Power steering fluid level is low.
+- Power steering pump is weak.
+- Steering rack or linkage has a problem.
+Effects:
+- Driver fatigue increases.
+- Maneuvering becomes harder.
+Initial Checks:
+- Check tire pressure.
+- Inspect power steering fluid level and leaks.
+- Listen for pump noise while turning the wheel.
+
+=== TOPIC: WEAK_FUEL_PUMP
+Title: Weak Fuel Pump
+Vehicle: car
+Symptom:
+- Engine is hard to start, hesitates during acceleration, or loses power under load.
+Possible Causes:
+- Fuel pump is weak.
+- Fuel pressure is low.
+- Fuel filter is dirty.
+- Electrical supply to the pump is unstable.
+Effects:
+- Acceleration becomes poor.
+- Hard starting becomes more common.
+- Engine can stall under load.
+Initial Checks:
+- Listen for fuel pump priming sound.
+- Measure fuel pressure.
+- Inspect fuel filter condition.
+
+=== TOPIC: SPARK_PLUG_FOULING
+Title: Spark Plug Fouling
+Vehicle: car
+Symptom:
+- Spark plug becomes black, wet, or dirty quickly.
+Possible Causes:
+- Air-fuel mixture is too rich.
+- Ignition system is weak.
+- Engine oil enters the combustion chamber.
+- Spark plug heat range is not suitable.
+Effects:
+- Misfire can happen.
+- Idle becomes rough.
+- Engine can be hard to start.
+Initial Checks:
+- Inspect plug color and deposits.
+- Check ignition components.
+- Check mixture condition and oil consumption.
+
+=== TOPIC: CATALYTIC_CONVERTER_CLOGGED
+Title: Clogged Catalytic Converter
+Vehicle: car
+Symptom:
+- Engine feels weak and exhaust flow seems restricted.
+Possible Causes:
+- Long-term misfire.
+- Incomplete combustion.
+- Internal catalyst damage.
+Effects:
+- Power drops.
+- Exhaust backpressure increases.
+- Fuel economy and emissions worsen.
+Initial Checks:
+- Check misfire history.
+- Observe symptoms of restricted exhaust flow.
+- Scan trouble codes if available.
+
+=== TOPIC: LOW_TIRE_PRESSURE
+Title: Low Tire Pressure
+Vehicle: car
+Symptom:
+- Vehicle feels heavy and steering response is less precise.
+Possible Causes:
+- Natural pressure loss.
+- Small puncture or valve leak.
+- Poor maintenance routine.
+Effects:
+- Tire wear becomes uneven.
+- Fuel economy becomes worse.
+- Handling stability decreases.
+Initial Checks:
+- Measure all tire pressures.
+- Inspect for punctures or leaks.
+- Inflate to recommended pressure.
+
+=== TOPIC: RADIATOR_FAN_FAILURE
+Title: Radiator Fan Not Working
+Vehicle: car
+Symptom:
+- Engine temperature rises in traffic or while idling.
+Possible Causes:
+- Fan motor is faulty.
+- Fuse is blown.
+- Relay is defective.
+- Temperature sensor has a problem.
+Effects:
+- Overheating risk increases.
+- Cooling performance drops at low speed.
+Initial Checks:
+- Check whether the fan runs when the engine is hot.
+- Inspect fuse and relay.
+- Verify related sensor signals.
+
+=== TOPIC: WEAK_ALTERNATOR
+Title: Weak Alternator
+Vehicle: car
+Symptom:
+- Battery warning light appears, headlights become dim, and battery often loses charge.
+Possible Causes:
+- Alternator charging is weak.
+- Drive belt is loose.
+- Cable or grounding connection is poor.
+Effects:
+- Battery can discharge.
+- Electrical components become unstable.
+Initial Checks:
+- Measure charging voltage with engine running.
+- Inspect alternator belt tension.
+- Check terminals and grounding.
+
+=== TOPIC: BLACK_SMOKE
+Title: Black Smoke from Exhaust
+Vehicle: car
+Symptom:
+- Black smoke comes from the exhaust during acceleration or while the engine is running.
+Possible Causes:
+- Air-fuel mixture is too rich.
+- Air filter is dirty.
+- Injector leaks or is clogged.
+- MAF or MAP sensor is faulty.
+Effects:
+- Fuel consumption becomes wasteful.
+- Spark plugs get dirty faster.
+- Engine performance decreases.
+Initial Checks:
+- Inspect and clean the air filter.
+- Check injector condition.
+- Scan MAF or MAP sensor.
+- Check fuel pressure.
+
+=== TOPIC: OVERHEATING
+Title: Engine Overheating
+Vehicle: car
+Symptom:
+- Temperature gauge rises abnormally or warning light appears.
+Possible Causes:
+- Coolant level is low.
+- Radiator fan is not working.
+- Thermostat is stuck closed.
+- Water pump has a problem.
+- Radiator is clogged.
+Effects:
+- Engine power drops.
+- Head gasket can fail.
+- Severe engine damage can happen if ignored.
+Initial Checks:
+- Check coolant reservoir level.
+- Verify radiator fan operation.
+- Inspect hoses and radiator leaks.
+- Check thermostat and water pump.
+
+=== TOPIC: ROUGH_IDLE
+Title: Engine Misfire or Rough Idle
+Vehicle: car
+Symptom:
+- Engine shakes, idle is unstable, or acceleration feels uneven.
+Possible Causes:
+- Spark plugs are dirty or worn.
+- Ignition coil is weak.
+- Injector is dirty.
+- Vacuum leak exists.
+- Throttle body is dirty.
+Effects:
+- Power loss occurs.
+- Fuel economy becomes poor.
+- Check engine light may appear.
+Initial Checks:
+- Inspect spark plugs.
+- Check ignition coils.
+- Clean throttle body.
+- Inspect intake hoses for leaks.
+
+=== TOPIC: SOFT_BRAKE_PEDAL
+Title: Soft Brake Pedal
+Vehicle: car
+Symptom:
+- Brake pedal feels soft, deep, or spongy.
+Possible Causes:
+- Air is trapped in brake lines.
+- Brake fluid is leaking.
+- Master cylinder is worn.
+- Brake fluid is old.
+Effects:
+- Braking distance increases.
+- Brake response becomes unsafe.
+Initial Checks:
+- Check brake fluid level.
+- Inspect brake lines and calipers for leaks.
+- Bleed the brake system if needed.
+
+=== TOPIC: AC_NOT_COLD
+Title: Air Conditioner Not Cold
+Vehicle: car
+Symptom:
+- Cabin AC blows air but is not cold enough.
+Possible Causes:
+- Refrigerant level is low.
+- Compressor is weak.
+- Condenser is dirty.
+- Cabin filter is clogged.
+- Cooling fan is not working properly.
+Effects:
+- Cabin comfort decreases.
+- AC system works harder than normal.
+Initial Checks:
+- Check cabin filter.
+- Inspect condenser cleanliness.
+- Check refrigerant pressure.
+- Check compressor and cooling fan.

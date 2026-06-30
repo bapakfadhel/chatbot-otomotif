@@ -94,6 +94,57 @@ class ChatOrchestrator:
             "motorcycle",
             "sepeda motor",
             "otomotif",
+            "ac",
+            "air conditioner",
+            "refrigerant",
+            "kompresor",
+            "compressor",
+            "kondensor",
+            "condenser",
+            "evaporator",
+            "filter kabin",
+            "cabin filter",
+            "klakson",
+            "horn",
+            "relay",
+            "ground",
+            "ground kelistrikan",
+            "bohlam",
+            "lampu depan",
+            "lampu utama",
+            "headlamp",
+            "headlight",
+            "wiper",
+            "linkage",
+            "roda",
+            "setir",
+            "gemuruh",
+            "humming",
+            "bearing",
+            "wheel bearing",
+            "kopling",
+            "clutch",
+            "pressure plate",
+            "power steering",
+            "fuel pump",
+            "pompa bensin",
+            "busi",
+            "spark plug",
+            "ignition",
+            "misfire",
+            "catalytic converter",
+            "gas buang",
+            "radiator fan",
+            "fan radiator",
+            "kipas radiator",
+            "sensor suhu",
+            "steering rack",
+            "tekanan ban",
+            "power window",
+            "engine mount",
+            "mounting mesin",
+            "exhaust leak",
+            "kebocoran knalpot",
             "baterai",
             "aki",
             "mesin",
@@ -143,9 +194,14 @@ class ChatOrchestrator:
 
         raw_docs = []
         context_str = None
+        rerank_trace = None
 
         if decision.use_rag:
-            retrieved_docs = await self.retrieval_pipeline.run(request.query)
+            retrieved_docs, rerank_trace = await self.retrieval_pipeline.run(
+                request.query,
+                filters=request.filters,
+                include_trace=True,
+            )
             raw_docs = retrieved_docs[:5]
             context_str = self.context_builder.format_for_prompt(raw_docs)
 
@@ -175,6 +231,7 @@ class ChatOrchestrator:
             "confidence": decision.confidence_score,
             "context_length": len(context_str) if context_str else 0,
             "latency_ms": latency,
+            "reranker": rerank_trace,
         }
 
         return ChatResponse(

@@ -19,6 +19,46 @@ def call_api(query: str) -> dict:
     return res.json()
 
 
+def render_reranker_trace(trace: dict | None) -> None:
+    if not trace:
+        return
+
+    reranker = trace.get("reranker") or {}
+    before = reranker.get("before") or []
+    after = reranker.get("after") or []
+    if not before and not after:
+        return
+
+    model_id = reranker.get("model_id", "unknown")
+    with st.expander("Hasil sementara DeBERTa v3", expanded=False):
+        st.caption(f"Model reranker: {model_id}")
+
+        col1, col2 = st.columns(2)
+        with col1:
+            st.markdown("**Sebelum rerank**")
+            for item in before:
+                title = item.get("title") or item.get("id") or "Dokumen"
+                st.markdown(f"{item.get('rank', '-')}. {title}")
+                st.caption(
+                    f"score={item.get('score', 0.0):.4f} | vector_score={item.get('vector_score', 0.0):.4f}"
+                )
+                preview = item.get("preview", "")
+                if preview:
+                    st.caption(preview)
+
+        with col2:
+            st.markdown("**Sesudah rerank**")
+            for item in after:
+                title = item.get("title") or item.get("id") or "Dokumen"
+                st.markdown(f"{item.get('rank', '-')}. {title}")
+                st.caption(
+                    f"score={item.get('score', 0.0):.4f} | vector_score={item.get('vector_score', 0.0):.4f}"
+                )
+                preview = item.get("preview", "")
+                if preview:
+                    st.caption(preview)
+
+
 def handle_query(user_input: str) -> None:
     st.session_state.messages.append(
         {"role": "user", "content": user_input}
@@ -40,25 +80,24 @@ def handle_query(user_input: str) -> None:
 
     answer = data.get("answer", {}) or {}
     id_text = str(answer.get("id", "")).strip()
-    en_text = str(answer.get("en", "")).strip()
 
-    if not id_text and not en_text:
-        st.error("Format response tidak valid: `answer.id/en` kosong.")
+    if not id_text:
+        st.error("Format response tidak valid: `answer.id` kosong.")
         return
 
     st.session_state.messages.append(
         {
             "role": "assistant",
-            "content": id_text or "-",
-            "content_en": en_text or "-",
+            "content": id_text,
             "sources": data.get("sources", []),
+            "trace": data.get("trace"),
         }
     )
 
 
 def render_landing() -> None:
     st.title("Automotive Chat Assistant")
-    st.caption("Tanyakan hal seputar otomotif. Jawaban ditampilkan dalam Bahasa Indonesia dan English.")
+    st.caption("Tanyakan hal seputar otomotif. Jawaban ditampilkan dalam Bahasa Indonesia.")
 
     st.markdown("### Contoh pertanyaan")
     col1, col2 = st.columns(2)
@@ -80,14 +119,39 @@ def render_landing() -> None:
             st.rerun()
 
 
+def render_about_sidebar() -> None:
+    with st.sidebar:
+        st.title("About")
+        st.markdown(
+            """
+            **Automotive Chat Assistant** adalah chatbot tanya jawab otomotif
+            berbasis RAG untuk membantu pengguna mendapatkan informasi seputar
+            mobil, motor, EV, komponen, dan troubleshooting dasar.
+            """
+        )
+
+        st.divider()
+
+        st.markdown("**Fitur utama**")
+        st.markdown(
+            """
+            - Jawaban dalam Bahasa Indonesia
+            - Menggunakan data otomotif sebagai sumber konteks
+            - Menampilkan sumber jawaban saat tersedia
+            - Fokus pada pertanyaan domain otomotif
+            """
+        )
+
+        st.markdown("**Model**")
+        st.caption(MODEL_ID)
+
+
 def render_chat() -> None:
     for msg in st.session_state.messages:
         with st.chat_message(msg["role"]):
             if msg["role"] == "assistant":
                 st.markdown("🇮🇩 **Jawaban**")
                 st.markdown(msg["content"])
-                st.markdown("🇺🇸 **Answer**")
-                st.markdown(msg.get("content_en", "-"))
 
                 sources = msg.get("sources", [])
                 if sources:
@@ -99,12 +163,16 @@ def render_chat() -> None:
                             st.markdown(f"**{idx}. {sid}** (score: {score})")
                             if content:
                                 st.caption(content)
+
+                render_reranker_trace(msg.get("trace"))
             else:
                 st.markdown(msg["content"])
 
 
 def main() -> None:
     st.set_page_config(page_title="Automotive Chat UI", page_icon="🚗", layout="centered")
+
+    render_about_sidebar()
 
     if "messages" not in st.session_state:
         st.session_state.messages = []

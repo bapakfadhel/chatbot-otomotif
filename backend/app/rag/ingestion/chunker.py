@@ -18,6 +18,10 @@ class TextChunker:
         if not text:
             return []
 
+        curated_sections = self._chunk_curated_sections(text, metadata)
+        if curated_sections:
+            return curated_sections
+
         words = text.split()
         chunks = []
         
@@ -54,4 +58,26 @@ class TextChunker:
             if i + self.chunk_size >= len(words):
                 break
                 
+        return chunks
+
+    def _chunk_curated_sections(self, text: str, metadata: Dict[str, Any]) -> List[Dict[str, Any]]:
+        marker = "=== TOPIC:"
+        if marker not in text:
+            return []
+
+        sections = [section.strip() for section in text.split(marker) if section.strip()]
+        chunks: List[Dict[str, Any]] = []
+
+        for idx, section in enumerate(sections):
+            chunk_meta = metadata.copy()
+            chunk_meta.update({
+                "chunk_id": idx,
+                "chunk_size": len(section.split()),
+                "source_format": "curated_topic",
+            })
+            chunks.append({
+                "text": section,
+                "metadata": chunk_meta,
+            })
+
         return chunks

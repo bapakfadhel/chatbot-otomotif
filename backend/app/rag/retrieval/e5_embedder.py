@@ -14,12 +14,6 @@ logger = logging.getLogger(__name__)
 
 
 class E5Embedder(BaseEmbedder):
-    """
-    Standalone embedder berbasis E5.
-
-    Modul ini sengaja belum dihubungkan ke jalur utama RetrievalPipeline.
-    Gunakan saat ingin mencoba model E5 secara terpisah.
-    """
 
     def __init__(self, model_name: str = "intfloat/multilingual-e5-base"):
         self.model_name = model_name

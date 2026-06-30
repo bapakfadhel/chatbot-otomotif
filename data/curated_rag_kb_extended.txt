@@ -1,0 +1,180 @@
+=== TOPIC: POWER_WINDOW_NOT_WORKING
+Title: Power Window Not Working
+Vehicle: car
+Symptom:
+- One or more power windows do not move when the switch is pressed.
+Possible Causes:
+- Window switch is faulty.
+- Window motor is weak or damaged.
+- Fuse is blown.
+- Wiring connection is damaged or loose.
+Effects:
+- Window can get stuck open or closed.
+- Cabin comfort and convenience decrease.
+Initial Checks:
+- Check window switch function.
+- Inspect related fuse.
+- Listen for motor sound when the switch is pressed.
+- Check wiring and connector condition.
+
+=== TOPIC: BATTERY_WARNING_LIGHT
+Title: Battery Warning Light On
+Vehicle: car
+Symptom:
+- Battery warning light appears on the dashboard while driving.
+Possible Causes:
+- Alternator is not charging properly.
+- Drive belt is loose.
+- Battery is weak.
+- Charging cable connection is poor.
+Effects:
+- Battery may discharge completely.
+- Engine may stall after battery power drops.
+- Electrical components may become unstable.
+Initial Checks:
+- Measure charging voltage.
+- Inspect alternator belt condition.
+- Check battery terminals and grounding.
+
+=== TOPIC: ENGINE_MOUNT_WORN
+Title: Engine Mount Worn
+Vehicle: car
+Symptom:
+- Excess vibration is felt in the cabin, especially at idle or when shifting.
+Possible Causes:
+- Rubber engine mount has hardened or cracked.
+- Engine mount bracket is loose.
+Effects:
+- Cabin vibration increases.
+- Engine movement becomes excessive.
+- Driving comfort decreases.
+Initial Checks:
+- Observe engine movement while shifting.
+- Inspect engine mount condition visually.
+- Check for abnormal vibration at idle.
+
+=== TOPIC: EXHAUST_LEAK
+Title: Exhaust Leak
+Vehicle: car
+Symptom:
+- Exhaust becomes noisier, hissing sound appears, or exhaust smell enters the cabin.
+Possible Causes:
+- Exhaust pipe is rusted.
+- Flange connection is loose.
+- Exhaust gasket is damaged.
+- Muffler section is cracked.
+Effects:
+- Exhaust noise increases.
+- Cabin comfort decreases.
+- Emissions may leak before the tailpipe.
+Initial Checks:
+- Inspect exhaust joints and pipe condition.
+- Listen for hissing around connections.
+- Check for soot marks near suspected leaks.
+
+=== TOPIC: BRAKE_SOFT_SAFETY
+Title: Soft Brake Pedal Safety
+Vehicle: car
+Symptom:
+- Brake pedal feels soft, deep, or spongy when pressed.
+Possible Causes:
+- Air is trapped in brake lines.
+- Brake fluid is leaking.
+- Master cylinder is worn.
+- Brake fluid quality has degraded.
+Effects:
+- Braking distance increases.
+- Brake response becomes unsafe.
+- Vehicle control in emergency braking becomes worse.
+Initial Checks:
+- Check brake fluid level.
+- Inspect brake lines and calipers for leaks.
+- Bleed the brake system if needed.
+
+=== TOPIC: RADIATOR_COOLANT_LOW
+Title: Low Coolant Level
+Vehicle: car
+Symptom:
+- Coolant reservoir level is low and engine temperature rises easily.
+Possible Causes:
+- Coolant leak in hoses or radiator.
+- Reservoir cap is faulty.
+- Head gasket problem.
+Effects:
+- Cooling performance decreases.
+- Overheating risk increases.
+- Engine damage can occur if ignored.
+Initial Checks:
+- Check coolant reservoir and radiator level.
+- Inspect hoses, radiator, and hose clamps.
+- Look for coolant stains or leaks.
+
+=== TOPIC: UNEVEN_TIRE_WEAR
+Title: Uneven Tire Wear
+Vehicle: car
+Symptom:
+- Tire surface wears unevenly on one side or in patches.
+Possible Causes:
+- Wheel alignment is incorrect.
+- Tire pressure is not appropriate.
+- Suspension component is worn.
+- Wheel balancing is poor.
+Effects:
+- Tire life becomes shorter.
+- Handling stability can decrease.
+- Vehicle may pull to one side.
+Initial Checks:
+- Inspect tire wear pattern.
+- Measure tire pressure.
+- Perform alignment and inspect suspension.
+
+=== TOPIC: CHECK_ENGINE_SENSOR
+Title: Check Engine Due to Sensor Issue
+Vehicle: car
+Symptom:
+- Check engine light stays on even though the engine still runs.
+Possible Causes:
+- Sensor malfunction.
+- Loose connector.
+- Emission system problem.
+- Fuel or ignition system issue.
+Effects:
+- Hidden fault may worsen if ignored.
+- Fuel economy and emissions may worsen.
+Initial Checks:
+- Scan trouble codes.
+- Inspect loose connectors.
+- Observe engine behavior and warning patterns.
+
+=== TOPIC: STARTER_RELAY_ISSUE
+Title: Starter Relay Issue
+Vehicle: car
+Symptom:
+- Starter clicks or does not engage properly when the key is turned.
+Possible Causes:
+- Starter relay is faulty.
+- Battery voltage is low.
+- Starter circuit connection is loose.
+Effects:
+- Engine becomes hard to start.
+- Starting reliability decreases.
+Initial Checks:
+- Check battery voltage.
+- Inspect starter relay function.
+- Inspect starter circuit connections.
+
+=== TOPIC: CABIN_FILTER_DIRTY
+Title: Dirty Cabin Filter
+Vehicle: car
+Symptom:
+- AC airflow becomes weak and cabin cooling feels less effective.
+Possible Causes:
+- Cabin filter is clogged by dust and dirt.
+Effects:
+- Airflow to cabin decreases.
+- AC comfort becomes worse.
+- Blower may work harder.
+Initial Checks:
+- Inspect cabin filter condition.
+- Replace filter if dirty.
+- Check blower airflow after replacement.

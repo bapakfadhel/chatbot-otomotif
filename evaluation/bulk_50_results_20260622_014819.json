@@ -1,0 +1,452 @@
+[
+  {
+    "question": "Kenapa klakson mobil terdengar lemah?",
+    "answer": "Maaf, saya tidak dapat memberikan jawaban yang baik saat ini. Silakan coba lagi.",
+    "sources_count": 5,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "FALLBACK"
+  },
+  {
+    "question": "Apa penyebab klakson mobil bunyinya tidak nyaring?",
+    "answer": "Maaf, saya tidak dapat memberikan jawaban yang baik saat ini. Silakan coba lagi.",
+    "sources_count": 5,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "FALLBACK"
+  },
+  {
+    "question": "Apa yang harus dicek jika klakson mobil kadang bunyi kadang tidak?",
+    "answer": "Maaf, saya tidak dapat memberikan jawaban yang baik saat ini. Silakan coba lagi.",
+    "sources_count": 5,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "FALLBACK"
+  },
+  {
+    "question": "Apa dampak aki lemah terhadap bunyi klakson?",
+    "answer": "Maaf, saya tidak dapat memberikan jawaban yang baik saat ini. Silakan coba lagi.",
+    "sources_count": 5,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "FALLBACK"
+  },
+  {
+    "question": "Apa hubungan relay klakson dengan klakson yang lemah?",
+    "answer": "Maaf, sistem ini hanya mendukung pertanyaan seputar otomotif.",
+    "sources_count": 0,
+    "use_rag": false,
+    "query_type": "general_knowledge",
+    "llm_strategy": "direct_answer",
+    "status": "FALLBACK"
+  },
+  {
+    "question": "Kenapa lampu utama mobil menjadi redup?",
+    "answer": "Lampu utama mobil menjadi redup karena alternator mobil lemah atau rusak.",
+    "sources_count": 5,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "OK_WITH_SOURCES"
+  },
+  {
+    "question": "Apa penyebab lampu mobil redup saat malam hari?",
+    "answer": "Lampu mobil redup saat malam hari bisa terjadi akibat beberapa penyebab, termasuk:\n1. Kompresor lemah: Ini bisa terjadi ketika mesin sedang beroperasi, namun kondisi kompresor belum selesai.\n2. Relay flasher rusak: Relay ini penting untuk memastikan bahwa mesin benar-benar beroperasi.\n3. Sekring putus: Relay ini harus bekerja dengan baik untuk memastikan bahwa mesin beroperasi dengan baik.\n4. Kipas kondenser mati: Kipas kondenser harus bekerja dengan baik untuk memastikan bahwa air keluar dengan lancar.\n5. Katalizer yang rusak bisa memicu operasi mesin dengan cepat.\n6.",
+    "sources_count": 5,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "OK_WITH_SOURCES"
+  },
+  {
+    "question": "Apa hubungan alternator lemah dengan lampu depan redup?",
+    "answer": "Maaf, sistem ini hanya mendukung pertanyaan seputar otomotif.",
+    "sources_count": 5,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "FALLBACK"
+  },
+  {
+    "question": "Apa yang harus dicek jika headlamp mobil tidak seterang biasanya?",
+    "answer": "Jawapan yang tepat adalah: Headlamp mobil tidak seterang biasanya harus dicek jika ada beberapa hal yang berbeza:\n1. Kepentingan: Headlamp mobil yang tidak seterang biasanya tidak perlu dicatat karena meskipun tidak seterang, mobil masih bisa beroperasi dengan baik jika headlampnya masih berfungsi.\n2. Kualitas: Jika headlamp mobil tidak seterang, mungkin ada beberapa faktor yang mempengaruhi performa mobil, termasuk: - Kualitas baterai - Status sistem pengisian - Kualitas bahan bakar - Status sistem penggantian bahan bakar - Status sistem pengisian bensin\n3.",
+    "sources_count": 5,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "OK_WITH_SOURCES"
+  },
+  {
+    "question": "Apa dampak ground kelistrikan yang buruk pada lampu mobil?",
+    "answer": "Dampak Ground Kelistrikan yang Buruk pada Lampu Mobil Termasuk:\n1. Lampu Depan Mati: - Penyebab: Bohlam putus, relay rusak, sekring putus, atau kabel kelistrikan bermasalah. - Gejala: Lampu depan berkedip terlalu cepat, tidak menyala, atau tidak berfungsi. - Pemeriksaan: Teknisi akan memeriksa relay flasher dan kondisi kabel kelistrikan.\n2. Lampu Einstein Mati: - Penyebab: Flasher rusak, bohlam putus, atau saklar sein bermasalah. - Gejala: Lampu einstein berkedip, tidak menyala, atau tidak berfungsi.",
+    "sources_count": 5,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "OK_WITH_SOURCES"
+  },
+  {
+    "question": "Kenapa wiper mobil bergerak lambat?",
+    "answer": "Maaf, saya tidak dapat memberikan jawaban yang baik saat ini. Silakan coba lagi.",
+    "sources_count": 5,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "FALLBACK"
+  },
+  {
+    "question": "Apa penyebab motor wiper lemah?",
+    "answer": "Maaf, saya tidak dapat memberikan jawaban yang baik saat ini. Silakan coba lagi.",
+    "sources_count": 5,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "FALLBACK"
+  },
+  {
+    "question": "Apa yang perlu dicek jika wiper mobil berat saat hujan?",
+    "answer": "Maaf, saya tidak dapat memberikan jawaban yang baik saat ini. Silakan coba lagi.",
+    "sources_count": 5,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "FALLBACK"
+  },
+  {
+    "question": "Apa dampak linkage wiper kotor?",
+    "answer": "Maaf, sistem ini hanya mendukung pertanyaan seputar otomotif.",
+    "sources_count": 0,
+    "use_rag": false,
+    "query_type": "general_knowledge",
+    "llm_strategy": "direct_answer",
+    "status": "FALLBACK"
+  },
+  {
+    "question": "Kenapa visibilitas saat hujan bisa menurun karena wiper lambat?",
+    "answer": "Maaf, sistem ini hanya mendukung pertanyaan seputar otomotif.",
+    "sources_count": 0,
+    "use_rag": false,
+    "query_type": "general_knowledge",
+    "llm_strategy": "direct_answer",
+    "status": "FALLBACK"
+  },
+  {
+    "question": "Kenapa bearing roda mobil berbunyi dengung?",
+    "answer": "Terdapat beberapa penyebab yang bisa menyebabkan bearing roda mobil berbunyi dengung:\n1. Pembengkakan: Beberapa pemilik mobil mungkin memiliki kendaraan yang baru atau baru-baru ini telah dibengking, yang bisa menyebabkan gumpalan atau pembengkakan pada roda.\n2. Blokging: Penggunaan karet atau plastik yang tidak tepat pada lubang roda bisa menyebabkan pembengkakan.\n3. Komponen Kaki-Kaki Aus seperti kempit, kempit kawat, atau kempit kawat khusus bisa menjadi alasan pembengkakan.\n4. Tekstur Bangunan yang tidak pas juga bisa menyebabkan pembengkakan pada roda.\n5.",
+    "sources_count": 5,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "OK_WITH_SOURCES"
+  },
+  {
+    "question": "Apa penyebab suara gemuruh dari area roda saat mobil melaju?",
+    "answer": "Suara gemuruh dari area roda saat mobil melaju bisa disebabkan oleh beberapa penyebab, termasuk:\n1. Blokging: Ini bisa disebabkan oleh blokging pada kempes atau kempes yang terlalu keras.\n2. Pembakaran: Jika pembakaran terjadi, ini bisa menyebabkan suara gemuruh.\n3. Komponen kaki-kaki aus bisa rusak dan mengganggu pencitraan.\n4. Keluaran air bisa menyebabkan suara gemuruh.\n5. Tipe kempes yang tidak ideal bisa menyebabkan suara gemuruh.\n6.",
+    "sources_count": 5,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "OK_WITH_SOURCES"
+  },
+  {
+    "question": "Apa ciri wheel bearing mulai rusak?",
+    "answer": "Wheel bearing mulai rusak biasanya merujuk kepada kondisi yang sangat buruk dan dapat menyebabkan masalah lain seperti kebocoran air, kelemahan kawat, atau kelemahan kempes. Wheel bearing adalah bagian penting dari mesin yang memainkan peran penting dalam mengatur dan mengontrol kekuatan mesin. Misalnya, jika wheel bearing rusak, mesin mungkin tidak dapat mengurangi kekuatan mesin dengan baik, sehingga dapat menyebabkan masalah lain seperti kebocoran air atau kelemahan kawat. Oleh karena itu, jika Anda mendapatkan ciri wheel bearing mulai rusak, penting untuk segera melakukan pemeriksaan dan perbaikan untuk memastikan bahwa mesin masih dapat beroperasi dengan baik.",
+    "sources_count": 5,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "OK_WITH_SOURCES"
+  },
+  {
+    "question": "Apa yang harus dicek jika roda mengeluarkan suara humming saat kecepatan naik?",
+    "answer": "Maaf, sistem ini hanya mendukung pertanyaan seputar otomotif.",
+    "sources_count": 0,
+    "use_rag": false,
+    "query_type": "general_knowledge",
+    "llm_strategy": "direct_answer",
+    "status": "FALLBACK"
+  },
+  {
+    "question": "Apa dampak bearing roda aus pada kestabilan mobil?",
+    "answer": "Maaf, saya tidak dapat memberikan jawaban yang baik saat ini. Silakan coba lagi.",
+    "sources_count": 5,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "FALLBACK"
+  },
+  {
+    "question": "Kenapa kopling manual bisa selip?",
+    "answer": "Kopling manual bisa selip karena relawan rusak atau kempes yang lemah. Jika dibiarkan, kopling bisa bocor dan mengganggu performa mesin.",
+    "sources_count": 5,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "OK_WITH_SOURCES"
+  },
+  {
+    "question": "Apa penyebab rpm naik tapi kecepatan mobil tidak ikut naik pada mobil manual?",
+    "answer": "Rpm naik tapi kecepatan mobil tidak ikut naik pada mobil manual bisa terjadi pada beberapa faktor:\n1. Penggunaan Motor Manual: Mobil manual sering digunakan dengan motor manual, yang biasanya memiliki kapasitas motor yang lebih rendah daripada mobil automobil. Ini bisa menyebabkan kecepatan mobil yang lebih rendah dibandingkan dengan mobil automobil.\n2. Komponen Motor Manually Operated (MMO): Mobil manual sering mengalami masalah komponen motor manually operated (MMO), termasuk motor, katalizer, dan kawat. Komponen ini biasanya memiliki kapasitas yang lebih rendah daripada mobil automobil.\n3.",
+    "sources_count": 5,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "OK_WITH_SOURCES"
+  },
+  {
+    "question": "Apa dampak kampas kopling aus?",
+    "answer": "Maaf, saya tidak dapat memberikan jawaban yang baik saat ini. Silakan coba lagi.",
+    "sources_count": 5,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "FALLBACK"
+  },
+  {
+    "question": "Apa hubungan free play kopling dengan kopling selip?",
+    "answer": "Maaf, saya tidak dapat memberikan jawaban yang baik saat ini. Silakan coba lagi.",
+    "sources_count": 4,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "FALLBACK"
+  },
+  {
+    "question": "Apa pemeriksaan awal jika kopling mobil manual terasa selip?",
+    "answer": "Pemeriksaan awal jika kopling mobil manual terasa selip biasanya melibatkan beberapa tahap:\n1. Cek tegangan pengisian: Sebelum melakukan pemantauan, periksa tegangan pengisian aki mobil. Jika tegangan pengisian sedang, cobalah untuk mengisi aki dengan air atau gas. Jika tegangan tidak stabil, pastikan bahwa aki telah dikompres atau dimasukkan ke dalam tempat yang aman.\n2. Cek tegangan aki: Jika tegangan pengisian tidak stabil, periksa tegangan aki mobil. Jika tegangan aki sedang, cobalah untuk mengisi aki dengan air atau gas. Jika tegangan tidak stabil, pastikan bahwa aki telah dikompres atau dimasukkan ke dalam tempat yang aman.\n3. Periksa terminal aki:",
+    "sources_count": 5,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "OK_WITH_SOURCES"
+  },
+  {
+    "question": "Kenapa setir mobil terasa berat?",
+    "answer": "Setir mobil yang terasa berat biasanya disebabkan oleh gangguan pada sistem power steering, tekanan ban yang rendah, atau komponen kemudi yang mulai aus. Pada sistem hidrolik, oli power steering yang berkurang juga dapat menjadi penyebab. Pemeriksaan awal sebaiknya dilakukan pada tekanan ban, volume oli power steering, dan komponen kemudi.",
+    "sources_count": 5,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "OK_WITH_SOURCES"
+  },
+  {
+    "question": "Apa penyebab power steering terasa berat saat belok?",
+    "answer": "Maaf, sistem ini hanya mendukung pertanyaan seputar otomotif.",
+    "sources_count": 0,
+    "use_rag": false,
+    "query_type": "general_knowledge",
+    "llm_strategy": "direct_answer",
+    "status": "FALLBACK"
+  },
+  {
+    "question": "Apa hubungan tekanan ban rendah dengan setir berat?",
+    "answer": "Setir mobil yang terasa berat biasanya disebabkan oleh gangguan pada sistem power steering, tekanan ban yang rendah, atau komponen kemudi yang mulai aus. Pada sistem hidrolik, oli power steering yang berkurang juga dapat menjadi penyebab. Pemeriksaan awal sebaiknya dilakukan pada tekanan ban, volume oli power steering, dan komponen kemudi.",
+    "sources_count": 5,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "OK_WITH_SOURCES"
+  },
+  {
+    "question": "Apa yang harus dicek jika oli power steering berkurang?",
+    "answer": "Maaf, sistem ini hanya mendukung pertanyaan seputar otomotif.",
+    "sources_count": 0,
+    "use_rag": false,
+    "query_type": "general_knowledge",
+    "llm_strategy": "direct_answer",
+    "status": "FALLBACK"
+  },
+  {
+    "question": "Apa dampak steering rack bermasalah pada kemudi?",
+    "answer": "Dampak steering rack bermasalah pada kemudi adalah ketidakseimbangan pada kawat belakang mobil. Ini dapat menyebabkan kecepatan kendaraan berkurang dan kemudian meningkat, sehingga mengakibatkan kecelakaan atau keselamatan yang berbahaya.",
+    "sources_count": 5,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "OK_WITH_SOURCES"
+  },
+  {
+    "question": "Kenapa fuel pump yang lemah membuat mobil susah start?",
+    "answer": "Maaf, saya tidak dapat memberikan jawaban yang baik saat ini. Silakan coba lagi.",
+    "sources_count": 5,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "FALLBACK"
+  },
+  {
+    "question": "Apa penyebab mobil tersendat saat akselerasi karena fuel pump?",
+    "answer": "Maaf, saya tidak dapat memberikan jawaban yang baik saat ini. Silakan coba lagi.",
+    "sources_count": 5,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "FALLBACK"
+  },
+  {
+    "question": "Apa hubungan tekanan bahan bakar rendah dengan performa mesin?",
+    "answer": "Hubungan tekanan bahan bakar rendah dengan performa mesin adalah penting. Tekanan bahan bakar rendah dapat menyebabkan beberapa gejala dan masalah pada mesin, termasuk:\n1. Mesin Memiliki Kelembaban: Mesin mungkin memiliki kelembaban yang lebih tinggi daripada yang biasa, yang dapat menyebabkan gangguan pada sistem pengisian bensin.\n2. Bahan Bakar Masih Dapat Digunakan: Mesin mungkin masih bisa digunakan dengan bahan bakar yang sedikit rendah, yang dapat menyebabkan masalah pada sistem pengisian bensin.\n3.",
+    "sources_count": 5,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "OK_WITH_SOURCES"
+  },
+  {
+    "question": "Apa yang harus dicek jika fuel pump terdengar lemah?",
+    "answer": "Maaf, sistem ini hanya mendukung pertanyaan seputar otomotif.",
+    "sources_count": 5,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "FALLBACK"
+  },
+  {
+    "question": "Apa dampak filter bensin kotor terhadap fuel pump?",
+    "answer": "Maaf, sistem ini hanya mendukung pertanyaan seputar otomotif.",
+    "sources_count": 5,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "FALLBACK"
+  },
+  {
+    "question": "Kenapa busi cepat kotor?",
+    "answer": "Maaf, sistem ini hanya mendukung pertanyaan seputar otomotif.",
+    "sources_count": 0,
+    "use_rag": false,
+    "query_type": "general_knowledge",
+    "llm_strategy": "direct_answer",
+    "status": "FALLBACK"
+  },
+  {
+    "question": "Apa penyebab busi berwarna hitam atau basah?",
+    "answer": "Maaf, sistem ini hanya mendukung pertanyaan seputar otomotif.",
+    "sources_count": 0,
+    "use_rag": false,
+    "query_type": "general_knowledge",
+    "llm_strategy": "direct_answer",
+    "status": "FALLBACK"
+  },
+  {
+    "question": "Apa hubungan campuran bahan bakar terlalu kaya dengan busi kotor?",
+    "answer": "Maaf, sistem ini hanya mendukung pertanyaan seputar otomotif.",
+    "sources_count": 0,
+    "use_rag": false,
+    "query_type": "general_knowledge",
+    "llm_strategy": "direct_answer",
+    "status": "FALLBACK"
+  },
+  {
+    "question": "Apa dampak busi fouling pada idle mesin?",
+    "answer": "Dampak busi fouling pada idle mesin adalah kesalahan dalam pengisian bensin, yang dapat menyebabkan mesin sulit hidup. Jika bensin tidak siap untuk dipakai, mesin akan menghabiskan lebih banyak energi untuk mengisi bensin, sehingga idle mesin akan terlalu cepat dan sulit untuk distarter. Ini bisa menyebabkan kendaraan kehilangan kontrol dan bisa mengakibatkan tekanan bensin yang tinggi, yang bisa menyebabkan busi fouling.",
+    "sources_count": 5,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "OK_WITH_SOURCES"
+  },
+  {
+    "question": "Apa yang harus dicek jika busi cepat menghitam?",
+    "answer": "Maaf, sistem ini hanya mendukung pertanyaan seputar otomotif.",
+    "sources_count": 0,
+    "use_rag": false,
+    "query_type": "general_knowledge",
+    "llm_strategy": "direct_answer",
+    "status": "FALLBACK"
+  },
+  {
+    "question": "Kenapa catalytic converter bisa tersumbat?",
+    "answer": "Maaf, sistem ini hanya mendukung pertanyaan seputar otomotif.",
+    "sources_count": 0,
+    "use_rag": false,
+    "query_type": "general_knowledge",
+    "llm_strategy": "direct_answer",
+    "status": "FALLBACK"
+  },
+  {
+    "question": "Apa dampak catalytic converter yang tersumbat pada tenaga mesin?",
+    "answer": "Dampak catalytic converter yang tersumbat pada tenaga mesin adalah penggunaan gas stibogenin lebih banyak, yang dapat menyebabkan masalah pada sistem pengisian dan pengisian ulang.",
+    "sources_count": 5,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "OK_WITH_SOURCES"
+  },
+  {
+    "question": "Apa hubungan misfire jangka panjang dengan catalytic converter?",
+    "answer": "Maaf, sistem ini hanya mendukung pertanyaan seputar otomotif.",
+    "sources_count": 0,
+    "use_rag": false,
+    "query_type": "general_knowledge",
+    "llm_strategy": "direct_answer",
+    "status": "FALLBACK"
+  },
+  {
+    "question": "Apa tanda aliran gas buang terhambat?",
+    "answer": "Maaf, sistem ini hanya mendukung pertanyaan seputar otomotif.",
+    "sources_count": 0,
+    "use_rag": false,
+    "query_type": "general_knowledge",
+    "llm_strategy": "direct_answer",
+    "status": "FALLBACK"
+  },
+  {
+    "question": "Apa yang harus dicek jika catalytic converter diduga bermasalah?",
+    "answer": "Maaf, sistem ini hanya mendukung pertanyaan seputar otomotif.",
+    "sources_count": 0,
+    "use_rag": false,
+    "query_type": "general_knowledge",
+    "llm_strategy": "direct_answer",
+    "status": "FALLBACK"
+  },
+  {
+    "question": "Kenapa tekanan ban yang terlalu rendah membuat mobil terasa berat?",
+    "answer": "Tekanan ban yang terlalu rendah dapat menyebabkan mobil terasa berat karena tekanan ban yang rendah dapat menyebabkan kendaraan terasa berat, konsumsi BBM meningkat, dan ban cepat aus.",
+    "sources_count": 5,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "OK_WITH_SOURCES"
+  },
+  {
+    "question": "Apa dampak tekanan ban rendah terhadap konsumsi bahan bakar?",
+    "answer": "Dampak tekanan ban rendah terhadap konsumsi bahan bakar adalah negatif. Tekanan ban yang rendah dapat menyebabkan kendaraan terasa berat, konsumsi bahan bakar meningkat, dan ban cepat aus. Ini bisa menyebabkan tekanan bensin yang lebih tinggi dibandingkan dengan standar pabrikan, yang dapat menyebabkan masalah pada sistem pengisian dan kelistrikan. Jadi, tekanan ban rendah dapat menyebabkan tekanan bensin yang lebih tinggi, yang bisa menyebabkan masalah pada sistem pengisian dan kelistrikan.",
+    "sources_count": 5,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "OK_WITH_SOURCES"
+  },
+  {
+    "question": "Apa yang harus dicek jika mobil terasa kurang stabil karena ban?",
+    "answer": "Ban harus dicekukkan dan merancang untuk memiliki tegangan yang ideal, termasuk tekanan angin yang sesuai, tekanan ban yang tepat, dan tekanan aki yang tepat. Jika hal-hal ini tidak terpenuhi, mobil mungkin akan terasa kurang stabil.",
+    "sources_count": 5,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "OK_WITH_SOURCES"
+  },
+  {
+    "question": "Kenapa radiator fan yang tidak bekerja bisa menyebabkan overheat?",
+    "answer": "Maaf, sistem ini hanya mendukung pertanyaan seputar otomotif.",
+    "sources_count": 5,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "FALLBACK"
+  },
+  {
+    "question": "Kenapa check engine light tetap menyala walaupun mesin masih hidup normal?",
+    "answer": "Check Engine Light (CIL) can remain on even when the vehicle is still running because it detects issues with the engine's sensors or systems. To diagnose and fix this issue, follow these steps:\n1. Turn off the engine to prevent further damage.\n2. Remove the CIL plug from the dashboard.\n3. Check for any loose connections in the wiring harness.\n4. Replace faulty components such as sensors or connectors if necessary.\n5. Reinstall the CIL plug and test the system again.\n6. If the problem persists, consult a professional mechanic for further assistance.",
+    "sources_count": 5,
+    "use_rag": true,
+    "query_type": "domain_factual",
+    "llm_strategy": "context_aware",
+    "status": "OK_WITH_SOURCES"
+  }
+]

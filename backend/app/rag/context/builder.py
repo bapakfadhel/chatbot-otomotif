@@ -59,16 +59,20 @@ class ContextBuilder:
             if not content:
                 continue
 
-            lines = [ln.strip(" -") for ln in content.splitlines() if ln.strip()]
-            bullets = [f"- {ln}" for ln in lines if len(ln) > 2]
-            if bullets:
-                header = "Informasi kendaraan yang relevan:"
-                if "wuling_air_ev" in source_id.lower():
-                    header = "Mobil Wuling Air EV memiliki:"
+            lines = [ln.strip() for ln in content.splitlines() if ln.strip()]
+            normalized_lines: List[str] = []
+            for line in lines[:10]:
+                if line.startswith("-"):
+                    normalized_lines.append(line)
+                elif line.endswith(":"):
+                    normalized_lines.append(line)
+                else:
+                    normalized_lines.append(f"- {line}")
+
+            if normalized_lines:
                 section = (
-                    f"Sumber: {source_id}\n"
-                    f"{header}\n"
-                    + "\n".join(bullets[:6])
+                    f"[SOURCE_ID] {source_id}\n"
+                    + "\n".join(normalized_lines)
                 )
                 sections.append(section)
 
